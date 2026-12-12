@@ -142,68 +142,68 @@ Formula=
 Provider=PresentMon
 ID=PresentMode
 [Source18]
-Name=PCLatency
-Units=ms
-Format=
-Formula=
-Provider=PresentMon
-ID=PCLatency
-[Source19]
 Name=Status
 Units=
 Format=
 Formula=
 Provider=PresentMon
 ID=Status
-[Source20]
+[Source19]
 Name=msBetweenDisplayChange
 Units=ms
 Format=%0.1f
 Formula=
 Provider=PresentMon
 ID=msBetweenDisplayChange
-[Source21]
+[Source20]
 Name=FrameratePresented
 Units=FPS
 Format=
 Formula=
 Provider=PresentMon
 ID=FrameratePresented
-[Source22]
+[Source21]
 Name=FramerateDisplayed
 Units=FPS
 Format=
 Formula=
 Provider=PresentMon
 ID=FramerateDisplayed
-[Source23]
+[Source22]
 Name=IsPresentToPresent
 Units=
 Format=
 Formula=(key(0x46) & 1) == 0
 Provider=PresentMon
 ID=msBetweenPresents
-[Source24]
+[Source23]
 Name=CPUFrametime
 Units=ms
 Format=%0.1f
 Formula=
 Provider=PresentMon
 ID=CPUFrametime
-[Source25]
+[Source24]
 Name=msBetweenPresents
 Units=ms
 Format=%0.1f
 Formula=
 Provider=PresentMon
 ID=msBetweenPresents
-[Source26]
+[Source25]
 Name=msGpuActive
 Units=ms
 Format=
 Formula=
 Provider=PresentMon
 ID=msGpuActive
+[Source26]
+Name=DisplayLatency
+Units=ms
+Format=
+Formula=
+Provider=PresentMon
+ID=DisplayLatency
 [Source27]
 Name=ReflexTimer
 Units=ms
@@ -222,7 +222,7 @@ ID=Stub
 Name=ReflexLatency
 Units=ms
 Format=
-Formula=reflexlatency(1,12)
+Formula=reflexlatency(1,-1)
 Provider=HAL
 ID=Stub
 [Source30]
@@ -236,14 +236,14 @@ ID=Stub
 Name=FGMultiplier
 Units=
 Format=
-Formula=FramerateDisplayed / RenderFPS
+Formula=(validate(ReflexTimer) & (RenderFPS > 20)) ? (FramerateDisplayed / RenderFPS) : 0
 Provider=HAL
 ID=Stub
 [Source32]
 Name=FGValidate
 Units=
 Format=
-Formula=FGMultiplier >= 2
+Formula=swavg("FGMultiplier", 5) >= 1.85
 Provider=HAL
 ID=Stub
 [Table0]
@@ -289,7 +289,7 @@ ExtentY=-1
 ExtentOrigin=0
 Size=70
 TextColor=B19E9E
-RefreshPeriod=1500
+RefreshPeriod=1001
 [Layer4]
 Name=FPS Caption
 VisibilitySource=IsPresentMonDataAvailable
@@ -426,7 +426,7 @@ TextColor=B19E9E,,74,FF8000,75,(CPU temperature,0)
 [Layer17]
 Name=Presentation Mode Info
 VisibilitySource=IsPresentMonDataAvailable
-Text=<SWITCH PresentMode><CASE 1>HW: Legacy Flip<CASE 2>HW: Legacy Copy<CASE 3>HW: Independent Flip<CASE 4>Composed: Flip<CASE 5>Composed: GPU Copy<CASE 6>Composed: CPU Copy<CASE 8>MPO: Independent Flip
+Text=<SWITCH PresentMode><CASE 1>HW: Legacy Flip<CASE 2>HW: Legacy Copy<CASE 3>HW: Independent Flip<CASE 4>Composed: Flip<CASE 5>Composed: GPU Copy<CASE 6>Composed: CPU Copy<CASE 8>HWC: Independent Flip
 PositionX=-9
 PositionY=-6
 ExtentX=-18
@@ -436,7 +436,7 @@ TextColor=B19E9E
 [Layer18]
 Name=PC Latency Caption
 VisibilitySource=IsPresentMonDataAvailable
-Text=<IF IsReflexON><C=76B900>Reflex PCL<ELSE>PC Latency
+Text=<IF IsReflexON><C=76B900>Latency<ELSE>Latency
 PositionX=-1
 PositionY=-5
 ExtentX=-8
@@ -446,14 +446,14 @@ TextColor=FF8040
 [Layer19]
 Name=PCL Info
 VisibilitySource=IsPresentMonDataAvailable
-Text=<IF IsReflexON>%ReflexLatency%<ELSE>%PCLatency%
+Text=<IF IsReflexON>%ReflexLatency%<ELSE>%DisplayLatency%
 PositionX=-9
 PositionY=-5
 ExtentX=-4
 ExtentY=-1
 ExtentOrigin=2
 TextColor=B19E9E
-RefreshPeriod=1500
+RefreshPeriod=1001
 [Layer20]
 Name=ms Caption
 VisibilitySource=IsPresentMonDataAvailable
@@ -625,7 +625,7 @@ ExtentY=-1
 ExtentOrigin=2
 Size=150
 TextColor=FFFFFF
-RefreshPeriod=1500
+RefreshPeriod=1001
 [Layer36]
 Name=FPS 0.1%Low Info
 VisibilitySource=IsPresentMonDataAvailable
@@ -636,7 +636,7 @@ ExtentX=-5
 ExtentY=-1
 ExtentOrigin=2
 TextColor=FFFFFF
-RefreshPeriod=1000
+RefreshPeriod=500
 [Layer37]
 Name=1%Low Caption
 VisibilitySource=IsPresentMonDataAvailable
@@ -658,7 +658,7 @@ ExtentX=-4
 ExtentY=-1
 ExtentOrigin=2
 TextColor=FFFFFF
-RefreshPeriod=1000
+RefreshPeriod=500
 [Layer39]
 Name=1%Low Caption
 VisibilitySource=IsPresentMonDataAvailable
@@ -722,7 +722,7 @@ ExtentY=-1
 ExtentOrigin=0
 Size=70
 TextColor=B19E9E
-RefreshPeriod=1500
+RefreshPeriod=1001
 [Layer45]
 Name=Frametime in Display Info
 VisibilitySource=IsPresentMonDataAvailable
@@ -738,7 +738,7 @@ TextColor=B19E9E
 Name=Driver Info
 VisibilitySource=IsPresentMonDataAvailable
 Text=Driver %Driver%
-PositionX=-16
+PositionX=-18
 PositionY=-14
 ExtentX=-10
 ExtentY=-1
@@ -748,7 +748,7 @@ TextColor=76B900
 Name=LimitedBy Info
 VisibilitySource=IsPresentMonDataAvailable
 Text=Limited by <IF IsGpuLimited><C=8000>GPU<C><ELSE><C=8000FF>CPU<C>
-PositionX=-3
+PositionX=-1
 PositionY=-14
 ExtentX=-1
 ExtentY=-1
@@ -776,7 +776,6 @@ ExtentY=-1
 ExtentOrigin=1
 Size=50
 TextColor=B19E9E
-RefreshPeriod=1000
 [Layer50]
 Name=FG Multiplier Info
 VisibilitySource=FGValidate
@@ -787,7 +786,6 @@ ExtentX=-4
 ExtentY=-1
 ExtentOrigin=2
 TextColor=FFFFFF
-RefreshPeriod=1000
 [Layer51]
 Name=Render FPS Info
 VisibilitySource=FGValidate
@@ -798,7 +796,7 @@ ExtentX=-5
 ExtentY=-1
 ExtentOrigin=2
 TextColor=FFFFFF
-RefreshPeriod=1500
+RefreshPeriod=1001
 [Layer52]
 Name=FG ON info
 VisibilitySource=FGValidate
@@ -809,4 +807,3 @@ ExtentX=-5
 ExtentY=-1
 ExtentOrigin=0
 TextColor=76B900
-RefreshPeriod=1000

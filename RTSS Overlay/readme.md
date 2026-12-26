@@ -1,4 +1,4 @@
-# RTSS Overlay by Warkratos V4
+# RTSS Overlay by Warkratos
 
 Fiz 2 versões, uma utiliza dos dados PresentMon embutidos no RTSS pra apresentar o PC Latency, Presentation Model e estatísticas de Frametime em Display Time que são ideais para Frame Gen, e o outro usa somente os dados nativos do RTSS.
 
@@ -7,7 +7,7 @@ Arquivo .ovl pra colocar na pasta "..\RivaTuner Statistics Server\Plugins\Client
 **Configuração Recomendada do RTSS:**  
 <img width="377" height="592" alt="image" src="https://github.com/user-attachments/assets/f9ac3129-0e90-49ee-b12e-9e4cd3fcba25" />
 
-## Versão Nativa: [Download](https://github.com/Warkratos/dlssinspector/raw/main/RTSS%20Overlay/renanmpv4.ovl)
+## Versão Nativa: [Download](https://github.com/Warkratos/dlssinspector/raw/main/RTSS%20Overlay/renanmpv5.ovl)
 
 <img width="334" height="167" alt="image" src="https://github.com/user-attachments/assets/4aef9b3b-6e62-402e-a05a-51c8b7967326" /><br/>
 Nessa versão, as métricas de "FPS Average", "FPS 1% Low" e "FPS 0.1% Low" aparecem somente no quando o modo benchmark é ativado.

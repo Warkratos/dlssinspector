@@ -1,6 +1,6 @@
 # RTSS Overlay by Warkratos
 
-Fiz 2 versões, uma utiliza dos dados PresentMon embutidos no RTSS pra apresentar o PC Latency, Presentation Model e estatísticas de Frametime em Display Time que são ideais para Frame Gen, e o outro usa somente os dados nativos do RTSS.
+Fiz 3 versões, uma utiliza dos dados PresentMon embutidos no RTSS pra apresentar o PC Latency, Presentation Model e estatísticas de Frametime em Display Time que são ideais para Frame Gen, outra usa somente os dados nativos do RTSS e uma terceira que é adaptativa as tecnologias NVIDIA Reflex e NVIDIA Frame Generation.
 
 Arquivo .ovl pra colocar na pasta "..\RivaTuner Statistics Server\Plugins\Client\Overlays"
 

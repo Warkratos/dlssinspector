@@ -122,12 +122,12 @@ ExtentOrigin=0
 TextColor=FF00
 [Layer2]
 Name=D3D Info
-Text=API <API>
-PositionX=-16
+Text=API <APP>
+PositionX=-2
 PositionY=-10
 ExtentX=-8
 ExtentY=-1
-ExtentOrigin=3
+ExtentOrigin=5
 TextColor=76B900
 [Layer3]
 Name=Frametime
@@ -479,7 +479,7 @@ TextColor=B19E9E
 [Layer39]
 Name=Driver Info
 Text=Driver %Driver%
-PositionX=-2
+PositionX=-16
 PositionY=-10
 ExtentX=-1
 ExtentY=-1
